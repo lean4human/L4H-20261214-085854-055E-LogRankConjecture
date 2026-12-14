@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "空类型在量词中合法。任一输入侧为空时，所有输入对上的输出要求是空全称，常值叶给出深度零。",
+      "clause": "universal-constants",
+      "conclusion": "该量词顺序表达一条统一的上界。形式证明须建立这对常数及其对每个实例的适用性。",
+      "definitions": "Lean 的柯里化函数 X → Y → Bool 与笛卡尔积上的二元布尔函数一一对应。Bool 的两个值在实矩阵中分别映射为 0 和 1。",
+      "dependencies": "Fintype 给出可枚举有限输入。普通 Type 足以承载任意有限真值表，任意宇宙中的有限输入也可通过枚举转运到 Fin n。",
+      "hypotheses": "两个输入类型都要求有限。命题没有要求输入非空，也未给函数单调性、对称性、矩阵形状或秩附加限制。",
+      "nonvacuity": "有限实例涵盖任意尺寸的布尔真值表。例如 Bool 上的等值函数产生二阶单位矩阵，且不能由常值叶计算。",
+      "quantifiers": "先存在正实数 C，再存在正实数 c，随后才全称量化 X、Y、两个 Fintype 实例与 f。常数同时适用于所有输入尺寸和全部真值表。",
+      "scope_and_credit": "Sudakov 与 Tomon 的 v1 首段用 polylog 表述统一界，并将猜想归于 Lovász 与 Saks。本站把量词与常数显式写出。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许提前到达叶。不可达子树可换为叶，因此取最小值时，全树深度和最长实际执行路径的约定给出同一通信代价。",
+      "clause": "protocol-tree",
+      "conclusion": "按深度归纳，拆开任一树得到集合成员。反向选择分支的子树见证并拼接可还原树。函数等式保证叶标签对每对输入正确且双方可读。",
+      "definitions": "Nat.rec 的基例是常值函数。后继允许保留叶或拼接两条子协议，由当前指定方仅凭自身输入发送一位并选中子树。",
+      "dependencies": "对应固定 Formal Conjectures 文件第 49–67 行的 Protocol、eval 与 depth。本站通过函数集合递归表达同一棵二叉树的行为。",
+      "hypotheses": "消息依赖发送者的输入。先前记录由所处节点体现，每个节点可独立选择消息函数和发送者。协议对每个输入对确定执行。",
+      "nonvacuity": "布尔左投影因输出随第一方输入变化，至少需要一位。第一方发送其输入并用两个对应的常值叶即达该界。",
+      "quantifiers": "每个深度和待计算函数各自选择叶输出或发送方、消息函数与两条分支。两条分支都须属于前一深度的集合。",
+      "scope_and_credit": "模型是确定性二方位协议。若文献约定只由指定一方报出结果，再发送该结果的一位即可得到共同叶输出，统一常数项吸收这一位。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空积或常值函数可直接用叶，零属于深度集合。若输入域仅一方有一个元素，另一方可按需发送输出位。",
+      "clause": "minimum-depth",
+      "conclusion": "sInf 得到最小通信位数，并作为自然数转为实数放在目标不等式的左侧。",
+      "definitions": "集合成员表示存在一棵深度至多 d 且在整个输入积上计算 f 的协议树。该自然数集合的下确界就是成员中的最小值。",
+      "dependencies": "使用自然数良序与按深度的树对应。固定 Formal Conjectures 第 69–72 行直接对存在协议树的深度集合使用 sInf。",
+      "hypotheses": "有限性保证存在协议。第一方逐位发送其有限输入的固定长度编码，第二方据此计算并发送结果位，使双方抵达正确的输出叶。",
+      "nonvacuity": "上面的有限编码构造使每个深度集合非空，故所得零仅来自可用深度零的函数。非恒值函数具有正深度。",
+      "quantifiers": "对已经全称选定的每个 f，在所有自然数深度上取下确界。各输入对共享同一棵计算 f 的协议树。",
+      "scope_and_credit": "代价取确定性协议的最坏通信位数并对协议最小化。该代价随真值标签的双射重新编码保持相同。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "任一指标域为空时矩阵秩为零。非空时全一矩阵秩为一，故编码变化确实可能改变秩的具体数值。",
+      "clause": "real-matrix",
+      "conclusion": "若 M 为零一矩阵，逐项同一函数的符号矩阵 S 等于 2M 减全一矩阵 J。由秩的次可加性及秩 J 至多一，两种实秩相差至多一。",
+      "definitions": "Matrix X Y ℝ 是实矩阵，真值 true 写作 1，false 写作 0。matrix.rank 取实数域上的普通线性秩。",
+      "dependencies": "两个编码之间需要输出标签双射与实矩阵的秩的次可加性。固定 Formal Conjectures 第 74–76 行采用同一零一矩阵。",
+      "hypotheses": "实矩阵由布尔函数确定，允许长方形、空矩阵和零矩阵。秩的计算依赖两个有限指标集。",
+      "nonvacuity": "取两侧 Bool 的等值函数，零一矩阵为单位矩阵，实秩为二。由两种编码拉回的协议具有相同深度。",
+      "quantifiers": "在任意选定的 f 下，矩阵以全部 X 元素为行指标，以全部 Y 元素为列指标，逐对取该函数的值。",
+      "scope_and_credit": "2023 年重述使用符号矩阵。本站实现和固定 Lean 均采用零一矩阵，借助秩相差至多一的关系对应同一个渐近猜想。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零一矩阵秩零时函数恒为假或输入积为空，深度为零。秩一时代价至多二。符号矩阵秩至多一时，零一矩阵秩至多二，所以最多有四种行，由固定的至多三位协议覆盖。",
+      "clause": "small-ranks",
+      "conclusion": "秩零或一时右侧只余加法常数 C。秩一零一矩阵可借一个值为一的主元和二阶子式消失写为两个布尔向量的外积，双方各发一位即可算出结果。",
+      "definitions": "Real.logb 2 对实数秩至少二给出二进对数。Lean 中 Real.log 0 及 Real.log 1 均为零，因此秩零和一处的二进对数也为零。",
+      "dependencies": "闭式目标依赖实对数和实幂在零处的 Mathlib 约定，秩一外积的通信界来自实矩阵二阶子式与双方交换局部因子。",
+      "hypotheses": "指数 c 严格为正，故零底的该实数幂为零。秩至少二时二进对数至少为一，且随秩非减。",
+      "nonvacuity": "布尔逻辑与在两个 Bool 输入上产生秩一矩阵，函数发生变化且两个输入都可影响结果。低秩分支覆盖实际的通信代价。",
+      "quantifiers": "用每个有限布尔函数产生的实际自然数秩代入对数。秩的全范围包含零、一和所有更大的秩。",
+      "scope_and_credit": "该总化与固定上游第 166–177 行一致。历史来源给渐近界，较小的两种秩至多为一时，另一种秩至多为二，常数项吸收相应有限界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "C 同时承担系数和加法项可通过取两者的较大值实现。小秩模型代价可用 C 至少二覆盖，改用其他固定对数底也能调常数。",
+      "clause": "upper-bound",
+      "conclusion": "Lean 注册的 P 直接断言所求上界。本站以 wishpool_solution 接受 P 的证明，以 wishpool_disproof 接受同一 P 的否定，两个方向分别须经题仓正式验证。",
+      "definitions": "depth 是自然数最小协议深度，进入不等式时转为实数。右端是底为二的对数的正实数幂乘 C 后加 C。",
+      "dependencies": "第 1 节以 Nisan 与 Wigderson 的单色子矩阵递推把 Sudakov 与 Tomon 的定理 1.1 转为 O(√r)。定理 1.1 的证明位于 v1 第 4 节。",
+      "hypotheses": "在秩至少二时底数至少为一，可吸收多项式各低次项、对数底变换和编码换算产生的固定因子。小秩覆盖依赖加法项。",
+      "nonvacuity": "秩可任意增长，例如 n 阶单位矩阵来自有限集的等值函数。平方根秩上界与任一固定对数幂之间有真实的渐近差距。",
+      "quantifiers": "同一对正实常数支配所有函数的不等式。否证须对每一对正实常数找到某个有限输入和函数，令深度严格大于指定右端。",
+      "scope_and_credit": "Sudakov 与 Tomon 的完整定理覆盖单色子矩阵尺度及平方根秩通信界。完整对数秩猜想仍待解，登记为 open-question 和 conjecture。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3af38f010522c87829ac182525dff3f328afcdb0d0ee41f6083578540b510809",
+  "repository": "lean4human/L4H-20261214-085854-055E-LogRankConjecture",
+  "reviewer_operation": "site-review-j6sNOdv1KdEb9u17gdOfu2UpmcR-cBJIXBRWTWiBO0s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1988 年历史来源为 Lovász 与 Saks 的 FOCS 论文，会议论文集第 81–90 页，DOI 10.1109/SFCS.1988.21924。Lovász 的论文目录第 136 项和 v1 第 9 页文献 [11] 均印作 Lattices, Möbius functions and communication complexity。Crossref 的题名元数据使用复数 communications，DOI、作者、年份与页段均一致。IEEE 公共入口未提供可核读全文，会议原句的页内定位仍待核。冻结稿对 1988 年只作历史归属，以可直接核读的 2023 年固定重述锚定题面。https://doi.org/10.1109/SFCS.1988.21924 https://api.crossref.org/works/10.1109/SFCS.1988.21924 https://lovasz.web.elte.hu/public23.pdf\n\n固定 arXiv v1 的 PDF 和 HTML 首段对应一致。原句为 “It states that for any Boolean function f : X × Y → {−1, 1} of rank r, its deterministic communication complexity CCdet(f) is bounded by polylog(r).” 印刷第 1 页、第 1 节首段。该句覆盖任意有限两方布尔函数的整个猜想。后续图着色联系、偏差定理和平方根秩上界均为相关成果。https://arxiv.org/pdf/2311.18524v1#page=1 https://arxiv.org/html/2311.18524v1#S1.p1.1\n\n同一 revision 的管理回执保存三条引文。第一条锚定 v1 首段及 1988 年归功，第二条锚定历史会议论文 DOI 及第 81–90 页，第三条锚定定理 1.1、引言推导及第 4 节证明。已回查首段和定理的 HTML 锚点，定理跨印刷第 1–2 页，证明见第 8 页。三条引文均无解答角色。平方根秩界对一般矩阵成立，其增长快于任意固定对数幂，属于部分进展。登记 open-question，标签 theoretical-computer-science、research-paper、conjecture、classic-problems 与出处和命题一致。https://arxiv.org/html/2311.18524v1#S1.Thmtheorem1\n\n固定 Google DeepMind 文件的 log_rank_conjecture 第 174–177 行标为 research open、证明体为 sorry。第 161–164 行的平方根秩声明同样留有 sorry，实际书面结果由 Sudakov 与 Tomon 的 v1 支持。固定文件为 Apache 2.0 声明对照。已核原件中没有覆盖完整猜想同方向或反方向的外部证明或否证。本站的准入审阅覆盖命题及归功，定论还须相应题仓固定提交的正式 CI 与同运行同尝试产物。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/LogRankConjecture.lean#L166-L177\n\n冻结坐标和管理回执同为第 3 版，管理命题串与 Target.lean 包装中的命题逐字一致，完整 Lean 文件 SHA-256 为 082be8dc8282c2252fb3d2041a2cbb72166dc2aff2c6edb9a26011b92abf057a。管理登记的中英文题名、出处、题面、假设分别与冻结稿一致。用指定 KaTeX 0.19.1 严格模式实际生成 HTML 和 MathML，中英文各有 8 个题面公式与 7 个假设公式，全部通过。已核对两种语言中对数低秩条件的词序和英文显示式末句点。原给 workers 子目录当前不存在，以上固定 PDF 与上游文件经核读登记定位并核对了两者的 SHA-256。",
+  "source_digest": "f1ae2652ba3253533e7ba9660cf3fd185bf187d3e3194212edb0600f7c17d798",
+  "target_id": "proposition"
+}
