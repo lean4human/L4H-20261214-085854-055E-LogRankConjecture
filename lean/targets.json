@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "082be8dc8282c2252fb3d2041a2cbb72166dc2aff2c6edb9a26011b92abf057a",
       "source": {
-        "revision": "27c6ec62811dd70bc7417c6603426ed0c9ec3458",
+        "revision": "f0c565316fe6649c07fe0e55397b83889d352a57",
         "path": "README.md",
-        "sha256": "608a734fa3dcb4e2cfc31dbcbbb0ab75f7a977e8c7aede8e50c63962b4848155",
+        "sha256": "f1ae2652ba3253533e7ba9660cf3fd185bf187d3e3194212edb0600f7c17d798",
         "authors": [
           "László Lovász",
           "Michael Saks"
