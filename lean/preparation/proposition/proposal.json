@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The log-rank conjecture asks whether there exist absolute real constants $C>0$ and $c>0$ such that every Boolean function $f:X\\times Y\\to\\{0,1\\}$ on two finite input sets satisfies the following bound.",
+      "id": "universal-constants",
+      "lean_fragment": "∃ C > (0 : ℝ), ∃ c > (0 : ℝ),\n  ∀ (X Y : Type) [Fintype X] [Fintype Y] (f : X → Y → Bool),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The first party knows $x\\in X$ and the second knows $y\\in Y$. At every internal node of a deterministic binary protocol tree, the designated party sends one bit determined by its own input and the preceding transcript. The transcript identifies the leaf, and both parties read its output label. The protocol must output $f(x,y)$ on every input pair.",
+      "id": "protocol-tree",
+      "lean_fragment": "let leaves : Set (X → Y → Bool) :=\n      {g | ∃ output : Bool, g = (fun _ _ => output)}\n    let computableWithin : ℕ → Set (X → Y → Bool) :=\n      Nat.rec (motive := fun _ => Set (X → Y → Bool)) leaves\n        (fun _ shallower =>\n          {g | g ∈ leaves ∨\n            (∃ (message : X → Bool) (branches : Bool → X → Y → Bool),\n              (∀ b : Bool, branches b ∈ shallower) ∧\n                g = (fun x y => branches (message x) x y)) ∨\n            (∃ (message : Y → Bool) (branches : Bool → X → Y → Bool),\n              (∀ b : Bool, branches b ∈ shallower) ∧\n                g = (fun x y => branches (message y) x y))})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cost $D(f)$ is the minimum depth of such a tree.",
+      "id": "minimum-depth",
+      "lean_fragment": "let depth : ℕ := sInf {d : ℕ | f ∈ computableWithin d}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $M_f$ is the real communication matrix with entry $M_f(x,y)=f(x,y)$,",
+      "id": "real-matrix",
+      "lean_fragment": "let matrix : Matrix X Y ℝ := fun x y => if f x y then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use $\\ell(r)=\\log_2 r$ for $r\\ge 2$ and $\\ell(0)=\\ell(1)=0$.",
+      "id": "small-ranks",
+      "lean_fragment": "Real.logb 2 (matrix.rank : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$D(f)\\le C\\,\\ell(r)^c+C,\\qquad r=\\operatorname{rank}_{\\mathbb{R}}(M_f)$$",
+      "id": "upper-bound",
+      "lean_fragment": "(depth : ℝ) ≤ C * (Real.logb 2 (matrix.rank : ℝ)) ^ c + C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f0c565316fe6649c07fe0e55397b83889d352a57",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the conjecture for all finite two-party Boolean functions using the minimum depth of a deterministic protocol and an explicit convention for ranks zero and one.",
+      "credit": "László Lovász and Michael Saks proposed the conjecture in 1988. Benny Sudakov and István Tomon restated it in 2023 and improved the general upper bound to the order of the square root of the rank.",
+      "motivation": "The base-two logarithm of the real rank of a nonzero communication matrix supplies a lower bound on deterministic communication. The conjecture asks whether a fixed power of that logarithm also gives a universal upper bound up to constants.",
+      "statement": "The log-rank conjecture asks whether there exist absolute real constants $C>0$ and $c>0$ such that every Boolean function $f:X\\times Y\\to\\{0,1\\}$ on two finite input sets satisfies the following bound.\n$$D(f)\\le C\\,\\ell(r)^c+C,\\qquad r=\\operatorname{rank}_{\\mathbb{R}}(M_f).$$\nHere $M_f$ is the real communication matrix with entry $M_f(x,y)=f(x,y)$, and $D(f)$ is the deterministic two-party communication complexity of $f$.",
+      "title": "Log-Rank Conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 目标以确定性协议树的最小深度表达猜想，覆盖所有有限两方布尔函数，并明确零秩、一秩和统一常数的处理。",
+      "credit": "László Lovász 与 Michael Saks 于 1988 年提出猜想。Benny Sudakov 与 István Tomon 于 2023 年重述猜想，并将一般上界推进到秩的平方根量级。",
+      "motivation": "非零通信矩阵实秩的对数给出确定性通信复杂度下界。猜想询问它的某个固定幂能否统一控制所有有限两方布尔函数的通信代价。",
+      "statement": "对数秩猜想问，是否存在绝对实常数 $C>0$ 和 $c>0$，使任意两个有限输入集上的布尔函数 $f:X\\times Y\\to\\{0,1\\}$ 都满足下式。\n$$D(f)\\le C\\,\\ell(r)^c+C,\\qquad r=\\operatorname{rank}_{\\mathbb{R}}(M_f)$$\n其中 $M_f$ 是以 $M_f(x,y)=f(x,y)$ 为元素的实通信矩阵，$D(f)$ 是 $f$ 的两方确定性通信复杂度。",
+      "title": "对数秩猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-085854-055E-LogRankConjecture",
+  "review_scope": {
+    "boundary_cases": "空积与秩零由常值叶解决。秩一零一矩阵是两个布尔向量的外积，可用至多两位求值。秩零和一的对数按零处理，正实指数使幂项为零。",
+    "correspondence": {
+      "conclusion": "所有实例满足最小深度至多统一常数乘二进对数的固定正幂再加同一常数。Lean 直接注册这条上界。否证需让任意候选常数对被某个有限函数的严格反向不等式击破。",
+      "correspondence": "记零一矩阵为 M，符号矩阵为 S，则 S 等于 2M 减全一矩阵。较小秩至少二时，因较大秩至多为较小秩加一，较大秩的二进对数最多为较小者的两倍，相应幂的因子由常数吸收。较小秩至多一时，零一矩阵秩至多二。选取最多两列基列便能区分不同的行，故最多有四种行。第一方用两位报出行型，第二方发送结果，得到统一三位界。两种编码下逐叶改标保持代价相等。",
+      "definitions": "双语稿明确双方的私有输入、每步发送一位、按记录定位常值叶及最小树深度。对树深作双向归纳，冻结 Lean 的函数集合递归与固定声明所用显式协议树在每个深度计算同一集合。",
+      "hypotheses": "两个输入集仅须有限，函数任意。两个正实常数须在输入类型、实例与函数选定前给定。编码约定改变实秩最多一，协议可作逐叶改标而保持代价。",
+      "reviewer": "site-review-j6sNOdv1KdEb9u17gdOfu2UpmcR-cBJIXBRWTWiBO0s",
+      "scope": "本站录入完整猜想。固定论文定理 1.1 给秩至多 r 的任意零一矩阵一个行数和列数分别至少占原维数二的负常数倍根号 r 次幂的单色子矩阵。引言据此给出平方根秩上界。定理 1.2处理低秩矩阵偏差。https://arxiv.org/html/2311.18524v1#S1.Thmtheorem1",
+      "source_statement": "可逐字核对的题源为 Sudakov 与 Tomon《Matrix discrepancy and the log-rank conjecture》arXiv:2311.18524v1，2023 年 11 月 30 日，印刷第 1 页第 1 节首段前两句。该处先归因给 Lovász 与 Saks，再明确对任意符号编码的两方布尔函数询问多对数通信上界。https://arxiv.org/html/2311.18524v1#S1.p1.1"
+    },
+    "dependencies": "Lean 目标仅导入 Mathlib。逐字片段来自第 3 版冻结稿与目标。固定上游文件对照采用 9bc65daced6ad17f08f3fada894af359ce75c38b，协议、深度、矩阵在第 49–76 行，开放目标在第 166–177 行。该文件头标明 Apache 2.0。正式展开和后续证明或否证由题仓 CI 核对同一提交及正式产物。",
+    "domains": "两个有限类型及其 Fintype 实例，矩阵分别以全部输入为行列，值域为实数。任意有限域可重标为 Fin n，每次重标保持协议树深度和实秩。",
+    "nonvacuity": "发送一方的有限编码，再发送结果，始终构造一棵有限树，故取 sInf 的集合总有成员。布尔左投影的深度为一，二阶等值矩阵的秩为二。",
+    "preparer": "site-publication-f0c565316fe6649c07fe0e55397b83889d352a57",
+    "reviewer": "site-review-j6sNOdv1KdEb9u17gdOfu2UpmcR-cBJIXBRWTWiBO0s",
+    "source_sha256": "f1ae2652ba3253533e7ba9660cf3fd185bf187d3e3194212edb0600f7c17d798",
+    "target_digest": "082be8dc8282c2252fb3d2041a2cbb72166dc2aff2c6edb9a26011b92abf057a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "László Lovász",
+      "Michael Saks"
+    ],
+    "locator": "Lovász and Saks, FOCS 1988, pp. 81–90, as cited in Sudakov and Tomon, arXiv:2311.18524v1, printed p. 1, Section 1, opening paragraph and reference [11].",
+    "path": "README.md",
+    "prior_credit": "Lovász and Saks proposed the conjecture in 1988. Sudakov and Tomon restated it in 2023 and established a square-root rank upper bound via Theorem 1.1.",
+    "revision": "f0c565316fe6649c07fe0e55397b83889d352a57",
+    "sha256": "f1ae2652ba3253533e7ba9660cf3fd185bf187d3e3194212edb0600f7c17d798"
+  },
+  "source_digest": "f1ae2652ba3253533e7ba9660cf3fd185bf187d3e3194212edb0600f7c17d798",
+  "sources": {
+    "README.md": {
+      "sha256": "f1ae2652ba3253533e7ba9660cf3fd185bf187d3e3194212edb0600f7c17d798"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ C > (0 : ℝ), ∃ c > (0 : ℝ),\n  ∀ (X Y : Type) [Fintype X] [Fintype Y] (f : X → Y → Bool),\n    let leaves : Set (X → Y → Bool) :=\n      {g | ∃ output : Bool, g = (fun _ _ => output)}\n    let computableWithin : ℕ → Set (X → Y → Bool) :=\n      Nat.rec (motive := fun _ => Set (X → Y → Bool)) leaves\n        (fun _ shallower =>\n          {g | g ∈ leaves ∨\n            (∃ (message : X → Bool) (branches : Bool → X → Y → Bool),\n              (∀ b : Bool, branches b ∈ shallower) ∧\n                g = (fun x y => branches (message x) x y)) ∨\n            (∃ (message : Y → Bool) (branches : Bool → X → Y → Bool),\n              (∀ b : Bool, branches b ∈ shallower) ∧\n                g = (fun x y => branches (message y) x y))})\n    let depth : ℕ := sInf {d : ℕ | f ∈ computableWithin d}\n    let matrix : Matrix X Y ℝ := fun x y => if f x y then 1 else 0\n    (depth : ℝ) ≤ C * (Real.logb 2 (matrix.rank : ℝ)) ^ c + C\n)\n",
+    "state": "preparing",
+    "target_digest": "082be8dc8282c2252fb3d2041a2cbb72166dc2aff2c6edb9a26011b92abf057a"
+  },
+  "target_id": "proposition"
+}
